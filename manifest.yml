@@ -1,0 +1,25 @@
+manifest_version: 1
+
+artifacts:
+  setup_script: setup_script.sql
+  readme: README.md
+  default_streamlit: core.streamlit_app
+
+references:
+  - domo_api_secret:
+      label: "Domo API Credentials"
+      description: "Your Domo Client ID and Client Secret"
+      privileges:
+        - READ
+      object_type: SECRET
+      register_callback: core.register_reference
+      configuration_callback: core.get_config_for_ref
+
+  - domo_eai:
+      label: "Domo External Access"
+      description: "Network access to Domo API endpoints"
+      privileges:
+        - USAGE
+      object_type: EXTERNAL ACCESS INTEGRATION
+      register_callback: core.register_reference
+      configuration_callback: core.get_config_for_ref

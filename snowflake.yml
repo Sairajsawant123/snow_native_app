@@ -1,0 +1,21 @@
+definition_version: 2
+entities:
+  domo_app_package:
+    type: application package
+    identifier: domo_app_package
+    manifest: manifest.yml
+    artifacts:
+      # Use a simple list of paths as strings
+      - manifest.yml
+      - setup_script.sql
+      - README.md
+      - app/streamlit_app.py
+      - environment.yml
+  domo_app:
+    type: application
+    identifier: domo_app
+    from:
+      target: domo_app_package
+    debug: true
+    meta:
+      role: sysadmin
